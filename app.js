@@ -5,7 +5,7 @@ var NAMES={W:"white",Y:"yellow",R:"red",O:"orange",G:"green",B:"blue"};
 var FACENAME={U:"top",D:"bottom",L:"left",R:"right",F:"front",B:"back"};
 var DEFAULTS=["W","R","G","Y","O","B"];
 var POS={U:[1,2],L:[2,1],F:[2,2],R:[2,3],B:[2,4],D:[3,2]};
-var state=[],sel="W",ready=false,moves=[],step=0,baseStr="",inv={};
+var mode="net",curFace=0,state=[],sel="W",ready=false,moves=[],step=0,baseStr="",inv={};
 
 function solvedState(){var s=[];for(var f=0;f<6;f++)for(var i=0;i<9;i++)s.push(DEFAULTS[f]);return s}
 state=solvedState();
@@ -23,7 +23,34 @@ function buildPalette(){
   });
 }
 
+var HINT={U:"Top face: hold the cube so the front face is at the bottom edge of this grid.",D:"Bottom face: tip the cube up so the front face is at the top edge of this grid.",F:"Front face: look straight at it with the top face up.",R:"Right face: look straight at it with the top face up.",B:"Back face: look straight at it with the top face up.",L:"Left face: look straight at it with the top face up."};
+function renderFace(){
+  var f=curFace;
+  net.innerHTML="";net.className="net single";
+  var nav=document.createElement("div");nav.className="chips";nav.style.justifyContent="center";
+  for(var k=0;k<6;k++){(function(k){var b=document.createElement("button");b.className="chip"+(k===curFace?" on":"");b.textContent=FACENAME[ORDER[k]];b.onclick=function(){curFace=k;render(state,false)};nav.appendChild(b)})(k)}
+  var t=document.createElement("div");t.className="lbl";t.style.margin="10px 0 8px";t.textContent=HINT[ORDER[f]];
+  var face=document.createElement("div");face.className="face";face.style.margin="0 auto";
+  for(var i=0;i<9;i++){
+    var c=document.createElement("button");c.className="cell";c.style.background=COLORS[state[f*9+i]];
+    c.setAttribute("aria-label",FACENAME[ORDER[f]]+" sticker "+(i+1));
+    (function(idx){c.onclick=function(){state[idx]=sel;render(state,false);msg.textContent="";}})(f*9+i);
+    face.appendChild(c);
+  }
+  var row=document.createElement("div");row.className="row";row.style.justifyContent="center";
+  var pb=document.createElement("button");pb.className="b";pb.textContent="← Previous face";pb.disabled=f===0;pb.onclick=function(){curFace--;render(state,false)};
+  var nb=document.createElement("button");nb.className="b p";nb.textContent=f===5?"Done":"Next face →";nb.disabled=f===5;nb.onclick=function(){curFace++;render(state,false)};
+  row.appendChild(pb);row.appendChild(nb);
+  net.appendChild(nav);net.appendChild(t);net.appendChild(face);net.appendChild(row);
+}
+function setMode(m){
+  mode=m;
+  var bs=document.querySelectorAll("#modes .b");
+  for(var i=0;i<bs.length;i++)bs[i].className="b"+(bs[i].getAttribute("data-m")===m?" p":"");
+  render(state,false);
+}
 function render(arr,locked){
+  if(mode==="face"&&!locked){renderFace();return}
   net.innerHTML="";net.className="net"+(locked?" locked":"");
   for(var f=0;f<6;f++){
     var L=ORDER[f],w=document.createElement("div");
@@ -113,6 +140,7 @@ $("clear").onclick=function(){
 };
 
 buildPalette();render(state,false);
+var mb=document.querySelectorAll("#modes .b");for(var q=0;q<mb.length;q++)(function(b){b.onclick=function(){setMode(b.getAttribute("data-m"))}})(mb[q]);
 if(typeof Cube==="undefined"||!Cube.initSolver){msg.className="err";msg.textContent="The solver library didn’t load. Check your connection and reload the page."}
 else setTimeout(function(){
   try{Cube.initSolver();ready=true;msg.className="ok";msg.textContent="Solver ready."}

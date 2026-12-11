@@ -33,3 +33,5 @@ button.b:disabled{opacity:.45;cursor:default}
 details{color:var(--mute);font-size:.92rem}
 summary{cursor:pointer}
 .hidden{display:none}
+
+.net.single{display:block;text-align:center;--c:clamp(56px,20vw,96px)}

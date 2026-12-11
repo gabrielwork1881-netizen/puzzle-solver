@@ -17,6 +17,11 @@ It also works on GitHub Pages as-is.
 - `index.html`, `style.css`, `app.js`: the app
 - `vendor/`: [cubejs](https://github.com/ldez/cubejs) 1.3.2 (MIT), a Kociemba two-phase solver, bundled so the app works offline
 
+## Two ways to enter colors
+
+- **Flat layout:** all six faces unfolded on one screen.
+- **One face at a time:** a large 3×3 grid per face with Next/Previous, easier on phones.
+
 ## Notes
 
 - The solver takes a few seconds to initialize on page load.
