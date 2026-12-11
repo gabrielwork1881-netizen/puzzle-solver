@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cube Solver</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>Cube Solver</h1>
+<p class="sub">Paint your cube’s colors onto the flat layout, then get a move-by-move solution.</p>
+
+<div class="card" id="edit">
+  <strong>1. Paint the cube</strong>
+  <p style="margin:4px 0 10px;color:var(--mute);font-size:.92rem">Pick a color, then tap stickers to match your cube. The layout is your cube unfolded: Top in the middle-top, then Left, Front, Right, Back across the middle, Bottom below. The center stickers never move, so they set which color belongs to which face.</p>
+  <div class="palette" id="pal"></div>
+</div>
+
+<div class="card">
+  <div class="netwrap"><div class="net" id="net"></div></div>
+  <div class="row" id="editBtns">
+    <button class="b p" id="solve">Solve it</button>
+    <button class="b" id="reset">Reset to solved</button>
+    <button class="b" id="clear">Clear stickers</button>
+  </div>
+  <div id="msg" class="ok">Loading the solver…</div>
+</div>
+
+<div class="card hidden" id="sol">
+  <div class="step">
+    <div class="lbl" id="count"></div>
+    <div class="mv" id="mv"></div>
+    <div id="say" style="margin:6px 0"></div>
+    <div class="lbl" id="hold"></div>
+    <div class="row" style="justify-content:center">
+      <button class="b" id="prev">← Back</button>
+      <button class="b p" id="next">Next move →</button>
+    </div>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="row"><button class="b" id="back2edit">Edit colors</button></div>
+  <details style="margin-top:12px"><summary>How to read the moves</summary>
+    <p>Each letter is a face: U top, D bottom, L left, R right, F front (facing you), B back. A letter alone means turn that face a quarter turn <b>clockwise</b> as if you were looking straight at it. A ′ after it means counter-clockwise. A 2 means a half turn (180°).</p>
+  </details>
+</div>
+</main>
+
+<script src="vendor/cube.js"></script>
+<script src="vendor/solve.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
